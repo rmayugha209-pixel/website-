@@ -205,18 +205,6 @@
     .feedback-message.success { background: rgba(56,189,248,0.1); border: 1px solid var(--accent); color: var(--accent); }
     .feedback-message.error { background: rgba(248,113,113,0.1); border: 1px solid #f87171; color: #f87171; }
 
-    /* ── SUPABASE SQL NOTE ── */
-    .sql-box {
-      background: #0d1117; border: 1px solid #30363d;
-      border-radius: 12px; padding: 20px 24px; margin-top: 28px;
-      font-family: 'Courier New', monospace; font-size: 0.82rem;
-      color: #8b949e; overflow-x: auto;
-    }
-    .sql-box .kw { color: #ff7b72; }
-    .sql-box .fn { color: #79c0ff; }
-    .sql-box .str { color: #a5d6ff; }
-    .sql-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; display: flex; align-items: center; gap: 6px; }
-
     /* ── FOOTER ── */
     footer {
       text-align: center; padding: 32px 20px;
@@ -354,25 +342,6 @@
     I'd love to hear your thoughts! Fill in the form below — feedback is stored securely via <strong style="color:var(--accent)">Supabase</strong>.
   </p>
 
-  <!-- SQL SETUP GUIDE -->
-  <div class="sql-box reveal">
-    <div style="color:#8b949e;font-size:0.75rem;margin-bottom:12px;letter-spacing:0.06em">▶ RUN THIS IN SUPABASE SQL EDITOR FIRST</div>
-<span class="kw">CREATE TABLE</span> <span class="fn">feedback</span> (
-  id          <span class="fn">uuid</span> <span class="kw">DEFAULT</span> <span class="fn">gen_random_uuid</span>() <span class="kw">PRIMARY KEY</span>,
-  name        <span class="fn">text</span> <span class="kw">NOT NULL</span>,
-  email       <span class="fn">text</span>,
-  rating      <span class="fn">int2</span> <span class="kw">CHECK</span> (rating <span class="kw">BETWEEN</span> <span class="str">1</span> <span class="kw">AND</span> <span class="str">5</span>),
-  category    <span class="fn">text</span>,
-  message     <span class="fn">text</span> <span class="kw">NOT NULL</span>,
-  created_at  <span class="fn">timestamptz</span> <span class="kw">DEFAULT</span> <span class="fn">now</span>()
-);
-
-<span class="kw">ALTER TABLE</span> <span class="fn">feedback</span> <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
-<span class="kw">CREATE POLICY</span> <span class="str">"allow insert"</span> <span class="kw">ON</span> <span class="fn">feedback</span>
-  <span class="kw">FOR INSERT WITH CHECK</span> (<span class="str">true</span>);
-  </div>
-  <p class="sql-note">⚠️ Replace the <code style="color:var(--accent)">SUPABASE_URL</code> and <code style="color:var(--accent)">SUPABASE_ANON_KEY</code> below with your project values.</p>
-
   <!-- FORM -->
   <div class="form-grid reveal">
     <div class="form-group">
@@ -418,7 +387,7 @@
 </footer>
 
 <script>
-  // ── CONFIG — replace with your actual Supabase credentials ──
+  // ── Supabase Config ──
   const SUPABASE_URL  = 'https://tthuyboholrrtnadwdxc.supabase.co';
   const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aHV5Ym9ob2xycnRuYWR3ZHhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2MTY3NDAsImV4cCI6MjA5MTE5Mjc0MH0.aPP_rLNZhxyYASWEVS9ZRz4pOK3G-ZPaHGzYVGWtzbg';
 
@@ -485,10 +454,10 @@
         document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
       } else {
         const err = await res.json();
-        showMsg('error', `❌ Error: ${err.message || 'Could not save feedback. Check your Supabase config.'}`);
+        showMsg('error', `❌ Error: ${err.message || 'Could not save feedback.'}`);
       }
     } catch (e) {
-      showMsg('error', '❌ Network error. Please update your Supabase URL and key in the script.');
+      showMsg('error', '❌ Network error. Please check your connection and try again.');
     }
 
     btn.disabled = false;
