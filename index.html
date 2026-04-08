@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mayugha Rohit | BCA Cloud Computing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --card: #1a2236;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(56,189,248,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(10,14,26,0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      letter-spacing: 0.04em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(56,189,248,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(129,140,248,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.78rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 20px; max-width: 520px; margin-left: auto; margin-right: auto;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-btns {
+      margin-top: 36px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0e1a; font-weight: 600; padding: 12px 28px;
+      border-radius: 8px; border: none; cursor: pointer; font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.2s; text-decoration: none;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent); font-weight: 500; padding: 12px 28px;
+      border-radius: 8px; border: 1px solid var(--accent);
+      cursor: pointer; font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s; text-decoration: none;
+    }
+    .btn-outline:hover { background: rgba(56,189,248,0.08); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 20px; max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px; font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700;
+      line-height: 1.2; margin-bottom: 20px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-avatar {
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(129,140,248,0.15));
+      border-radius: 24px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+    .about-text p strong { color: var(--text); }
+    .badge {
+      display: inline-block; background: rgba(129,140,248,0.12);
+      border: 1px solid rgba(129,140,248,0.3);
+      color: var(--accent2); font-size: 0.8rem; padding: 4px 12px;
+      border-radius: 100px; margin: 4px 4px 4px 0;
+    }
+
+    /* ── CLOUD COMPUTING CARDS ── */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; margin-top: 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.4); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+    /* ── SKILLS ── */
+    .skills-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .skill-pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 8px 18px; border-radius: 100px; font-size: 0.88rem; color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FEEDBACK ── */
+    #feedback { background: var(--surface); border-radius: 24px; padding: 60px 40px; margin: 0 20px 80px; max-width: 960px; margin-left: auto; margin-right: auto; }
+    @media (max-width: 600px) { #feedback { padding: 40px 20px; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
+    input, textarea, select {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 110px; }
+    select option { background: var(--card); }
+    .star-row { display: flex; gap: 8px; margin-top: 4px; }
+    .star { font-size: 1.6rem; cursor: pointer; transition: transform 0.15s; user-select: none; filter: grayscale(1) opacity(0.4); }
+    .star.active { filter: none; transform: scale(1.1); }
+    .submit-btn {
+      margin-top: 24px; width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0e1a; font-weight: 700; font-size: 1rem;
+      padding: 14px; border-radius: 10px; border: none;
+      cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .feedback-message {
+      margin-top: 20px; padding: 14px 20px; border-radius: 10px;
+      font-size: 0.95rem; display: none; text-align: center;
+    }
+    .feedback-message.success { background: rgba(56,189,248,0.1); border: 1px solid var(--accent); color: var(--accent); }
+    .feedback-message.error { background: rgba(248,113,113,0.1); border: 1px solid #f87171; color: #f87171; }
+
+    /* ── SUPABASE SQL NOTE ── */
+    .sql-box {
+      background: #0d1117; border: 1px solid #30363d;
+      border-radius: 12px; padding: 20px 24px; margin-top: 28px;
+      font-family: 'Courier New', monospace; font-size: 0.82rem;
+      color: #8b949e; overflow-x: auto;
+    }
+    .sql-box .kw { color: #ff7b72; }
+    .sql-box .fn { color: #79c0ff; }
+    .sql-box .str { color: #a5d6ff; }
+    .sql-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; display: flex; align-items: center; gap: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cloud">BCA Cloud</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-tag">✦ BCA Student · Cloud Computing</div>
+    <h1>Mayugha <span>Rohit</span></h1>
+    <p class="hero-sub">Aspiring cloud architect passionate about building scalable, intelligent systems on modern cloud platforms.</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">About Me</a>
+      <a href="#feedback" class="btn-outline">Leave Feedback</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">Who I Am</p>
+  <h2 class="section-title reveal">About Me</h2>
+  <div class="about-grid">
+    <div class="about-avatar reveal">👨‍💻</div>
+    <div class="about-text reveal">
+      <p>Hello! I'm <strong>Mayugha Rohit</strong>, a passionate <strong>BCA (Bachelor of Computer Applications)</strong> student specializing in <strong>Cloud Computing</strong>.</p>
+      <p>I love exploring cloud-native technologies, designing distributed systems, and building applications that scale effortlessly using platforms like AWS, Azure, and Google Cloud.</p>
+      <p>Currently focused on deepening my expertise in DevOps practices, serverless architectures, and database-as-a-service solutions like <strong>Supabase</strong>.</p>
+      <div style="margin-top:16px">
+        <span class="badge">BCA Student</span>
+        <span class="badge">Cloud Enthusiast</span>
+        <span class="badge">DevOps Learner</span>
+        <span class="badge">Open Source</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BCA CLOUD COMPUTING -->
+<section id="cloud">
+  <p class="section-label reveal">Academics</p>
+  <h2 class="section-title reveal">BCA — Cloud Computing</h2>
+  <p style="color:var(--muted);line-height:1.8;max-width:640px" class="reveal">
+    The BCA Cloud Computing program equips students with hands-on skills in cloud infrastructure, deployment, security, and modern DevOps practices. Here are the core areas covered:
+  </p>
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud Fundamentals</h3>
+      <p>Understanding IaaS, PaaS, SaaS models. Comparing AWS, Azure, and Google Cloud ecosystems and their core services.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🗄️</div>
+      <h3>Databases & BaaS</h3>
+      <p>Working with relational and NoSQL databases. Hands-on with Supabase — an open-source Firebase alternative built on PostgreSQL.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🔒</div>
+      <h3>Cloud Security</h3>
+      <p>Identity & Access Management, encryption at rest and in transit, secure API design, and compliance frameworks.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">⚙️</div>
+      <h3>DevOps & CI/CD</h3>
+      <p>Automating build and deployment pipelines using GitHub Actions, Docker containers, and Kubernetes orchestration.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">⚡</div>
+      <h3>Serverless Architecture</h3>
+      <p>Building event-driven applications using AWS Lambda, Supabase Edge Functions, and serverless databases.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">📊</div>
+      <h3>Monitoring & Scaling</h3>
+      <p>Implementing auto-scaling policies, performance monitoring dashboards, and cost-optimization strategies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Tech Stack</p>
+  <h2 class="section-title reveal">Skills & Tools</h2>
+  <div class="skills-list reveal">
+    <span class="skill-pill">AWS</span>
+    <span class="skill-pill">Google Cloud</span>
+    <span class="skill-pill">Azure</span>
+    <span class="skill-pill">Supabase</span>
+    <span class="skill-pill">PostgreSQL</span>
+    <span class="skill-pill">Docker</span>
+    <span class="skill-pill">Kubernetes</span>
+    <span class="skill-pill">GitHub Actions</span>
+    <span class="skill-pill">Terraform</span>
+    <span class="skill-pill">Node.js</span>
+    <span class="skill-pill">Python</span>
+    <span class="skill-pill">Linux</span>
+    <span class="skill-pill">REST APIs</span>
+    <span class="skill-pill">Serverless</span>
+    <span class="skill-pill">HTML / CSS / JS</span>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<div id="feedback">
+  <p class="section-label reveal">Your Thoughts</p>
+  <h2 class="section-title reveal">Leave Feedback</h2>
+  <p style="color:var(--muted);font-size:0.95rem;line-height:1.7" class="reveal">
+    I'd love to hear your thoughts! Fill in the form below — feedback is stored securely via <strong style="color:var(--accent)">Supabase</strong>.
+  </p>
+
+  <!-- SQL SETUP GUIDE -->
+  <div class="sql-box reveal">
+    <div style="color:#8b949e;font-size:0.75rem;margin-bottom:12px;letter-spacing:0.06em">▶ RUN THIS IN SUPABASE SQL EDITOR FIRST</div>
+<span class="kw">CREATE TABLE</span> <span class="fn">feedback</span> (
+  id          <span class="fn">uuid</span> <span class="kw">DEFAULT</span> <span class="fn">gen_random_uuid</span>() <span class="kw">PRIMARY KEY</span>,
+  name        <span class="fn">text</span> <span class="kw">NOT NULL</span>,
+  email       <span class="fn">text</span>,
+  rating      <span class="fn">int2</span> <span class="kw">CHECK</span> (rating <span class="kw">BETWEEN</span> <span class="str">1</span> <span class="kw">AND</span> <span class="str">5</span>),
+  category    <span class="fn">text</span>,
+  message     <span class="fn">text</span> <span class="kw">NOT NULL</span>,
+  created_at  <span class="fn">timestamptz</span> <span class="kw">DEFAULT</span> <span class="fn">now</span>()
+);
+
+<span class="kw">ALTER TABLE</span> <span class="fn">feedback</span> <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">CREATE POLICY</span> <span class="str">"allow insert"</span> <span class="kw">ON</span> <span class="fn">feedback</span>
+  <span class="kw">FOR INSERT WITH CHECK</span> (<span class="str">true</span>);
+  </div>
+  <p class="sql-note">⚠️ Replace the <code style="color:var(--accent)">SUPABASE_URL</code> and <code style="color:var(--accent)">SUPABASE_ANON_KEY</code> below with your project values.</p>
+
+  <!-- FORM -->
+  <div class="form-grid reveal">
+    <div class="form-group">
+      <label>YOUR NAME *</label>
+      <input id="fb-name" type="text" placeholder="e.g. Priya Kumar"/>
+    </div>
+    <div class="form-group">
+      <label>EMAIL (optional)</label>
+      <input id="fb-email" type="email" placeholder="you@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>CATEGORY</label>
+      <select id="fb-category">
+        <option value="">Select a category</option>
+        <option value="website">Website Design</option>
+        <option value="content">Content & Projects</option>
+        <option value="skills">Technical Skills</option>
+        <option value="general">General Feedback</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>RATING</label>
+      <div class="star-row" id="stars">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+      </div>
+    </div>
+    <div class="form-group full">
+      <label>YOUR MESSAGE *</label>
+      <textarea id="fb-message" placeholder="Share your thoughts, suggestions or encouragement..."></textarea>
+    </div>
+  </div>
+  <button class="submit-btn reveal" id="submit-btn" onclick="submitFeedback()">Submit Feedback →</button>
+  <div class="feedback-message" id="fb-msg"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Mayugha Rohit · BCA Cloud Computing · Built with ☁️ &amp; ❤️</p>
+</footer>
+
+<script>
+  // ── CONFIG — replace with your actual Supabase credentials ──
+  const SUPABASE_URL  = 'https://tthuyboholrrtnadwdxc.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aHV5Ym9ob2xycnRuYWR3ZHhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2MTY3NDAsImV4cCI6MjA5MTE5Mjc0MH0.aPP_rLNZhxyYASWEVS9ZRz4pOK3G-ZPaHGzYVGWtzbg';
+
+  // ── Star rating ──
+  let selectedRating = 0;
+  document.querySelectorAll('.star').forEach(star => {
+    star.addEventListener('click', () => {
+      selectedRating = parseInt(star.dataset.val);
+      document.querySelectorAll('.star').forEach((s, i) => {
+        s.classList.toggle('active', i < selectedRating);
+      });
+    });
+    star.addEventListener('mouseover', () => {
+      const v = parseInt(star.dataset.val);
+      document.querySelectorAll('.star').forEach((s, i) => {
+        s.classList.toggle('active', i < v);
+      });
+    });
+    star.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star').forEach((s, i) => {
+        s.classList.toggle('active', i < selectedRating);
+      });
+    });
+  });
+
+  // ── Submit ──
+  async function submitFeedback() {
+    const name    = document.getElementById('fb-name').value.trim();
+    const email   = document.getElementById('fb-email').value.trim();
+    const cat     = document.getElementById('fb-category').value;
+    const message = document.getElementById('fb-message').value.trim();
+    const msgEl   = document.getElementById('fb-msg');
+    const btn     = document.getElementById('submit-btn');
+
+    if (!name || !message) {
+      showMsg('error', '⚠ Please fill in your name and message.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const payload = { name, email: email || null, rating: selectedRating || null, category: cat || null, message };
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/feedback`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON,
+          'Authorization': `Bearer ${SUPABASE_ANON}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok || res.status === 201) {
+        showMsg('success', '🎉 Thank you for your feedback! It has been saved.');
+        document.getElementById('fb-name').value = '';
+        document.getElementById('fb-email').value = '';
+        document.getElementById('fb-category').value = '';
+        document.getElementById('fb-message').value = '';
+        selectedRating = 0;
+        document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+      } else {
+        const err = await res.json();
+        showMsg('error', `❌ Error: ${err.message || 'Could not save feedback. Check your Supabase config.'}`);
+      }
+    } catch (e) {
+      showMsg('error', '❌ Network error. Please update your Supabase URL and key in the script.');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Submit Feedback →';
+  }
+
+  function showMsg(type, text) {
+    const el = document.getElementById('fb-msg');
+    el.className = `feedback-message ${type}`;
+    el.textContent = text;
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => { if (type === 'success') el.style.display = 'none'; }, 5000);
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
